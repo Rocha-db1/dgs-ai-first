@@ -1,0 +1,63 @@
+{
+  "mcpServers": {
+    "filesystem-code": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./src",
+        "./tests",
+        "./specs",
+        "./skills",
+        "./prompts"
+      ]
+    },
+    "filesystem-docs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./docs/novatech",
+        "./data/retrieval-corpus"
+      ]
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "."
+      ]
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "azure-ai-search": {
+      "command": "node",
+      "args": [
+        "./tools/mcp-azure-ai-search/index.js"
+      ],
+      "env": {
+        "AZURE_SEARCH_ENDPOINT": "${AZURE_SEARCH_ENDPOINT}",
+        "AZURE_SEARCH_API_KEY": "${AZURE_SEARCH_API_KEY}",
+        "AZURE_SEARCH_INDEX_NAME": "${AZURE_SEARCH_INDEX_NAME}"
+      }
+    },
+    "azure-devops": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-server-azure-devops"
+      ],
+      "env": {
+        "AZURE_DEVOPS_ORG_URL": "${AZURE_DEVOPS_ORG_URL}",
+        "AZURE_DEVOPS_TOKEN": "${AZURE_DEVOPS_TOKEN}",
+        "AZURE_DEVOPS_PROJECT": "novatech-assistant"
+      }
+    }
+  }
+}
